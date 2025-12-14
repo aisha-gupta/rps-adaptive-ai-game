@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors AI - Ultimate Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+  <!-- GAME CARD -->
+  <div class="card">
+    <h1>⚔️ RPS AI BATTLE ⚔️</h1>
+    <div class="subtitle">Outsmart the Adaptive AI • Unlock Powers • Complete Challenges</div>
+
+    <!-- Player vs AI Header -->
+    <div class="game-header">
+      <div class="player-info">
+        <div class="avatar">👤</div>
+        <div>
+          <h3 style="margin: 0">PLAYER</h3>
+          <div class="level">Level: <span id="playerLevel">1</span></div>
+        </div>
+      </div>
+      <div class="ai-info">
+        <div>
+          <h3 style="margin: 0; text-align: right">AI OPPONENT</h3>
+          <div class="level" style="text-align: right">Mode: <span id="aiMode">Adaptive</span></div>
+        </div>
+        <div class="avatar ai-avatar">🤖</div>
+      </div>
+    </div>
+
+    <!-- Score Display -->
+    <div class="score-container">
+      <div class="vs-badge">BATTLE</div>
+      <div class="score">
+        <div>
+          <span id="humanScore">0</span>
+          <p>PLAYER</p>
+        </div>
+        <div class="ai-score">
+          <span id="aiScore">0</span>
+          <p>AI</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Choice Icons -->
+    <div class="choice-icons">
+      <div class="choice-icon human" id="humanChoiceIcon">?</div>
+      <div class="vs-icon">VS</div>
+      <div class="choice-icon ai" id="aiChoiceIcon">?</div>
+    </div>
+
+    <!-- Game Controls -->
+    <div class="game-controls">
+      <div class="powerups">
+        <div class="section-title"><i class="fas fa-bolt"></i> POWER-UPS</div>
+        <div class="powerup-buttons">
+          <button class="powerup-btn" id="doublePoints" onclick="activatePowerup('double')">
+            <i class="fas fa-gem"></i> Double Points
+          </button>
+          <button class="powerup-btn" id="revealAi" onclick="activatePowerup('reveal')">
+            <i class="fas fa-eye"></i> Reveal AI Move
+          </button>
+          <button class="powerup-btn" id="freezeAi" onclick="activatePowerup('freeze')">
+            <i class="fas fa-snowflake"></i> Freeze AI
+          </button>
+        </div>
+      </div>
+      
+      <div class="special-moves">
+        <div class="section-title"><i class="fas fa-star"></i> SPECIAL MOVES</div>
+        <div class="special-buttons">
+          <button class="special-btn" onclick="useSpecialMove('random')">
+            <i class="fas fa-dice"></i> Randomizer
+          </button>
+          <button class="special-btn" onclick="useSpecialMove('copy')">
+            <i class="fas fa-clone"></i> Copycat
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Choice Buttons -->
+    <div class="buttons">
+      <button class="choice-btn rock" onclick="play('rock')">
+        <i class="fas fa-fist-raised"></i>
+        ROCK
+      </button>
+      <button class="choice-btn paper" onclick="play('paper')">
+        <i class="fas fa-hand-paper"></i>
+        PAPER
+      </button>
+      <button class="choice-btn scissors" onclick="play('scissors')">
+        <i class="fas fa-hand-scissors"></i>
+        SCISSORS
+      </button>
+    </div>
+
+    <!-- Result Display -->
+    <div class="result-area">
+      <div class="result-display" id="result">
+        <div>Choose your move to begin the battle!</div>
+        <div id="roundResult" style="font-size: 18px; margin-top: 10px; color: var(--text-secondary)">First to 10 wins the match!</div>
+      </div>
+      
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div style="display: flex; justify-content: space-between;">
+          <span>Match Progress</span>
+          <span id="progressText">0/10</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="matchProgress"></div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="totalMoves">0</div>
+            <div class="stat-label">Total Moves</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="winRate">0%</div>
+            <div class="stat-label">Win Rate</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="coins">100</div>
+            <div class="stat-label">Coins</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="streak">0</div>
+            <div class="stat-label">Win Streak</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="powerUses">0</div>
+            <div class="stat-label">Powers Used</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="aiAccuracy">0%</div>
+            <div class="stat-label">AI Accuracy</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="action-btn reset-btn" onclick="resetGame()">
+          <i class="fas fa-redo"></i> Reset Game
+        </button>
+        <button class="action-btn challenge-btn" onclick="startChallenge()">
+          <i class="fas fa-trophy"></i> Daily Challenge
+        </button>
+        <button class="action-btn hint-btn" onclick="showHint()">
+          <i class="fas fa-lightbulb"></i> Get Hint
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL - Info & Challenges -->
+  <div class="card info">
+    <h2><i class="fas fa-robot"></i> AI BATTLE MODES</h2>
+    <div style="margin-bottom: 25px;">
+      <p>The AI adapts to your play style and gets smarter over time. Try different strategies to confuse it!</p>
+    </div>
+
+    <div class="ai-modes">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+        <div style="background: rgba(108, 124, 255, 0.2); padding: 15px; border-radius: 12px; text-align: center;">
+          <h4 style="margin: 0 0 10px 0;">🧠 Adaptive</h4>
+          <p style="font-size: 14px; margin: 0;">Learns from your patterns</p>
+        </div>
+        <div style="background: rgba(255, 126, 179, 0.2); padding: 15px; border-radius: 12px; text-align: center;">
+          <h4 style="margin: 0 0 10px 0;">🎲 Random</h4>
+          <p style="font-size: 14px; margin: 0;">Unpredictable moves</p>
+        </div>
+        <div style="background: rgba(139, 92, 246, 0.2); padding: 15px; border-radius: 12px; text-align: center;">
+          <h4 style="margin: 0 0 10px 0;">🔄 Mirror</h4>
+          <p style="font-size: 14px; margin: 0;">Copies your last move</p>
+        </div>
+        <div style="background: rgba(46, 204, 113, 0.2); padding: 15px; border-radius: 12px; text-align: center;">
+          <h4 style="margin: 0 0 10px 0;">📊 Counter</h4>
+          <p style="font-size: 14px; margin: 0;">Always tries to counter</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 30px;"><i class="fas fa-tasks"></i> DAILY CHALLENGES</h2>
+    <div class="challenges">
+      <div class="challenge-list">
+        <div class="challenge-item" id="challenge1">
+          <div>
+            <strong>Win 3 games in a row</strong>
+            <div style="font-size: 14px; color: var(--text-secondary)">Build a winning streak</div>
+          </div>
+          <div class="challenge-reward">+50 Coins</div>
+        </div>
+        <div class="challenge-item" id="challenge2">
+          <div>
+            <strong>Use 5 power-ups</strong>
+            <div style="font-size: 14px; color: var(--text-secondary)">Activate special abilities</div>
+          </div>
+          <div class="challenge-reward">+30 Coins</div>
+        </div>
+        <div class="challenge-item" id="challenge3">
+          <div>
+            <strong>Beat AI with each move</strong>
+            <div style="font-size: 14px; color: var(--text-secondary)">Win with Rock, Paper, Scissors</div>
+          </div>
+          <div class="challenge-reward">+100 Coins</div>
+        </div>
+        <div class="challenge-item" id="challenge4">
+          <div>
+            <strong>Reach 10 total moves</strong>
+            <div style="font-size: 14px; color: var(--text-secondary)">Play a complete match</div>
+          </div>
+          <div class="challenge-reward">+20 Coins</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 30px;"><i class="fas fa-fire"></i> POWER-UPS EXPLAINED</h2>
+    <ul style="padding-left: 20px;">
+      <li><strong>Double Points:</strong> Next win gives 2 points instead of 1</li>
+      <li><strong>Reveal AI Move:</strong> See what the AI will choose next</li>
+      <li><strong>Freeze AI:</strong> AI repeats its last move next round</li>
+      <li><strong>Randomizer:</strong> Your next move is chosen randomly</li>
+      <li><strong>Copycat:</strong> Copy AI's last successful move</li>
+    </ul>
+    
+    <div style="margin-top: 30px; padding: 20px; background: rgba(108, 124, 255, 0.1); border-radius: 12px; border-left: 5px solid var(--primary);">
+      <h3 style="margin-top: 0;"><i class="fas fa-crown"></i> PRO TIP</h3>
+      <p>Switch between predictable and random patterns to confuse the AI. Use power-ups strategically when you're on a winning streak!</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
