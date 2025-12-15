@@ -6,7 +6,7 @@ Built using pure HTML, CSS, and JavaScript.
 ---
 
 ## 🌐 Live Demo
-[🔗 Click here to play the game](https://aisha-gupta.github.io/rps-adaptive-ai/)
+[🔗 Click here to play the game](https://rps-adaptive-ai-game.vercel.app/)
 
 ## 📸 Preview
 ![Game Preview](preview.png)
@@ -97,3 +97,4 @@ This project is intended for learning and personal use.
 
 
 ---
+
